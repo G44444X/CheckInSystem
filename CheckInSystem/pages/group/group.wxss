@@ -1,0 +1,227 @@
+.container {
+  padding: 20rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+.top-header {
+  margin-bottom: 20rpx;
+}
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.notice {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.join-group-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+}
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  display: block;
+  color: #42b983;
+}
+.input-row {
+  display: flex;
+  align-items: center;
+}
+.join-input {
+  flex: 1;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+}
+.join-btn {
+  background: #42b983;
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+}
+
+.task-list-scroll {
+  height: 1000rpx;
+}
+.task-wrapper {
+  margin-bottom: 20rpx;
+  position: relative;
+  height: 150rpx;
+  overflow: hidden;
+}
+
+.task-row-wrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.task-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 150rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+.task-item.shift-left {
+  transform: translateX(-120rpx);
+}
+
+.checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #409eff;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  flex-shrink: 0;
+}
+.checkbox.checked {
+  background: #409eff;
+  color: #fff;
+}
+.task-title-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.task-date {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+.task-title {
+  font-size: 32rpx;
+  text-align: left;
+}
+.task-title-box.completed .task-title {
+  color: #999;
+  text-decoration: line-through;
+}
+.group-tag {
+  font-size: 22rpx;
+  color: #ff7000;
+  display: block;
+  margin-bottom: 4rpx;
+  font-weight: bold;
+}
+
+.delete-button {
+  width: 120rpx;
+  height: 150rpx;
+  background: #f56c6c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-radius: 0 12rpx 12rpx 0;
+  z-index: 1;
+}
+/* 修复删除按钮文字居中 */
+.delete-btn {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 28rpx;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-float {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 88rpx;
+  height: 88rpx;
+  background: #42b983;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  width: 80%;
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+}
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  text-align: center;
+  display: block;
+  margin-bottom: 30rpx;
+}
+.form-item {
+  margin-bottom: 30rpx;
+}
+.form-label {
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+  display: block;
+}
+.task-input {
+  border: 1px solid #eee;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+.picker-text {
+  border: 1px solid #eee;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40rpx;
+}
+.empty-tip {
+  text-align: center;
+  color: #999;
+  margin-top: 200rpx;
+}

@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/checkinsystemboot?serverTimezone=Asia/Shanghai
+    username: root
+    password: 245316
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: 1000
+
+mybatis-plus:
+  # 🔥 就加了这一行，解决所有报错
+  global-config:
+    enable-dml-script: false
+
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.gx.checkinsystemboot.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

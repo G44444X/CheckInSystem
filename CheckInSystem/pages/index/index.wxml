@@ -1,0 +1,104 @@
+<view class="marquee-notice">
+  <marquee class="notice-text" scrollamount="4" behavior="scroll">
+    📢 公告：坚持打卡，养成好习惯！连续打卡7天可解锁隐藏成就哦~
+  </marquee>
+</view>
+
+<view class="top-header">
+  <view class="title">我的打卡计划</view>
+  <view class="notice">坚持打卡，养成好习惯</view>
+</view>
+
+<view class="filter-wrap">
+  <button class="filter-btn {{activeFilter=='day'?'active':''}}" bindtap="switchFilter" data-type="day">今日</button>
+  <button class="filter-btn {{activeFilter=='week'?'active':''}}" bindtap="switchFilter" data-type="week">周计划</button>
+  <button class="filter-btn {{activeFilter=='month'?'active':''}}" bindtap="switchFilter" data-type="month">月计划</button>
+</view>
+
+<view class="date-picker" wx:if="{{activeFilter=='day'}}">
+  <picker mode="date" value="{{selectedDate}}" bindchange="changeDate">
+    <view>📅 {{selectedDate}}</view>
+  </picker>
+</view>
+
+<scroll-view class="task-list-scroll" scroll-y>
+  <view wx:for="{{allTaskList}}" wx:key="id" class="task-wrapper">
+    <!-- 只有个人任务才加 show-delete 类，集体任务不加 -->
+    <view class="task-row {{!item.isGroupTask && item.showDelete ? 'show-delete' : ''}}">
+      <view class="task-item">
+        <!-- 1. 勾选按钮：集体/个人都能用 -->
+        <view class="checkbox {{item.completed?'checked':''}}" 
+              bindtap="{{item.isGroupTask ? 'toggleGroupTask' : 'toggleTask'}}" 
+              data-id="{{item.id}}">
+          {{item.completed ? '✓' : ''}}
+        </view>
+
+        <!-- 2. 任务内容：只有个人任务才绑定点击事件触发左滑 -->
+        <view class="task-title-box {{item.completed?'completed':''}}" 
+              bindtap="{{item.isGroupTask ? '' : 'toggleDelete'}}" 
+              data-id="{{item.id}}">
+          <!-- 集体任务额外显示小组号和日期 -->
+          <block wx:if="{{item.isGroupTask}}">
+            <text class="task-title">{{item.title}}</text>
+            <text class="group-tag">小组号：{{item.groupCode}}</text>
+            <text class="task-date">[{{item.startDate}} ~ {{item.endDate}}]</text>
+          </block>
+          <!-- 个人任务显示原格式 -->
+          <block wx:else>
+            <block wx:if="{{item.taskType === 'week' || item.taskType === 'month'}}">
+              <text class="task-date">[{{item.startDate}} ~ {{item.endDate}}]</text>
+            </block>
+            <text class="task-title">{{item.title}}</text>
+          </block>
+        </view>
+
+        <!-- 任务标签：区分集体/个人 -->
+        <text class="task-tag group-tag-color" wx:if="{{item.isGroupTask}}">集体</text>
+        <text class="task-tag" wx:else>
+          {{item.taskType=='day'?'每日':item.taskType=='week'?'每周':'每月'}}
+        </text>
+      </view>
+
+      <!-- 只有个人任务才显示删除按钮 -->
+      <view class="delete-button" wx:if="{{!item.isGroupTask}}">
+        <button class="delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{allTaskList.length === 0}}">暂无任务，点击右下角 + 添加</view>
+</scroll-view>
+
+<view class="add-float" bindtap="openAddModal">+</view>
+
+<view class="modal" wx:if="{{showAddModal}}">
+  <view class="modal-content">
+    <text class="modal-title">添加打卡任务</text>
+    
+    <view class="form-item">
+      <text class="form-label">任务类型</text>
+      <view class="type-select">
+        <button class="type-btn {{taskType=='day'?'active':''}}" bindtap="selectTaskType" data-type="day">每日</button>
+        <button class="type-btn {{taskType=='week'?'active':''}}" bindtap="selectTaskType" data-type="week">每周</button>
+        <button class="type-btn {{taskType=='month'?'active':''}}" bindtap="selectTaskType" data-type="month">每月</button>
+      </view>
+    </view>
+
+    <view class="form-item" wx:if="{{taskType === 'day'}}">
+      <text class="form-label">打卡日期</text>
+      <picker mode="date" value="{{taskDate}}" bindchange="changeTaskDate">
+        <view class="picker-text">📅 {{taskDate}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">任务内容</text>
+      <input class="task-input" placeholder="输入任务内容" bindinput="onTaskInput" maxlength="50" />
+    </view>
+
+    <view class="modal-buttons">
+      <button bindtap="closeAddModal">取消</button>
+      <button bindtap="confirmAddTask">确定</button>
+    </view>
+  </view>
+</view>

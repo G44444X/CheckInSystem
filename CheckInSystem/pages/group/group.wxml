@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="top-header">
+    <view class="title">集体打卡</view>
+    <view class="notice">一起打卡，共同坚持</view>
+  </view>
+
+  <view class="join-group-card">
+    <text class="card-title">➕ 加入集体任务</text>
+    <view class="input-row">
+      <input class="join-input" placeholder="请输入集体任务号" value="{{groupCode}}" bindinput="onGroupCodeInput" />
+      <button class="join-btn" bindtap="joinGroup">立即加入</button>
+    </view>
+  </view>
+
+  <scroll-view class="task-list-scroll" scroll-y>
+    <view wx:for="{{taskList}}" wx:key="groupTaskId" class="task-wrapper">
+      <view class="task-row-wrapper">
+        <view class="task-item {{item.showDelete ? 'shift-left' : ''}}" 
+              bindtap="toggleDelete" 
+              data-id="{{item.groupTaskId}}"
+              data-creator="{{item.creatorId}}">
+          <view class="checkbox {{item.completed === 1 ? 'checked' : ''}}" 
+                catchtap="toggleTask" 
+                data-id="{{item.groupTaskId}}">
+            {{item.completed === 1 ? '✓' : ''}}
+          </view>
+
+          <view class="task-title-box {{item.completed === 1 ? 'completed' : ''}}">
+            <text class="task-title">{{item.title}}</text>
+            <text class="group-tag">小组号：{{item.groupCode}}</text>
+            <text class="task-date">[{{item.startDate}} ~ {{item.endDate}}]</text>
+          </view>
+        </view>
+
+        <view class="delete-button">
+          <button class="delete-btn" catchtap="deleteGroupTask" data-id="{{item.groupTaskId}}" data-creator="{{item.creatorId}}">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{taskList.length === 0}}">暂无集体任务，点击 + 发布</view>
+  </scroll-view>
+
+  <view class="add-float" bindtap="openAddModal">+</view>
+
+  <view class="modal" wx:if="{{showAddModal}}">
+    <view class="modal-content">
+      <text class="modal-title">发布集体打卡</text>
+
+      <view class="form-item">
+        <text class="form-label">小组号</text>
+        <input class="task-input" placeholder="设置小组号（他人可加入）" bindinput="onGroupCodeInput" value="{{groupCode}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">开始时间</text>
+        <picker mode="date" value="{{startDate}}" bindchange="changeStartDate">
+          <view class="picker-text">📅 {{startDate}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">结束时间</text>
+        <picker mode="date" value="{{endDate}}" bindchange="changeEndDate">
+          <view class="picker-text">📅 {{endDate}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">任务内容</text>
+        <input class="task-input" placeholder="输入打卡内容" bindinput="onTaskInput" />
+      </view>
+
+      <view class="modal-buttons">
+        <button bindtap="closeAddModal">取消</button>
+        <button bindtap="confirmAddTask">发布</button>
+      </view>
+    </view>
+  </view>
+</view>

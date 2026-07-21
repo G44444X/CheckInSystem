@@ -1,0 +1,24 @@
+<view class="mine-container">
+  <view class="user-card">
+    <!-- 点击头像直接触发微信授权登录 -->
+    <image 
+      class="avatar" 
+      src="{{userInfo.avatar || 'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132'}}"
+      mode="aspectFill"
+      bindtap="doWxLogin">
+    </image>
+
+    <view class="user-info">
+      <!-- 点击昵称也触发同样的授权登录 -->
+      <text 
+        class="nickname" 
+        bindtap="doWxLogin">
+        {{userInfo.nickname || '点击授权登录'}}
+      </text>
+
+      <text class="user-id">ID: {{userInfo.id || '未登录'}}</text>
+    </view>
+  </view>
+
+  <view class="menu-item" bindtap="goGroupTask">集体打卡</view>
+</view>

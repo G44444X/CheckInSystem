@@ -1,0 +1,40 @@
+.mine-container {
+  padding: 30rpx;
+}
+.user-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #f1f1f1;
+  margin-right: 30rpx;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+.nickname {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.user-id {
+  font-size: 24rpx;
+  color: #999;
+}
+.menu-item {
+  margin-top: 30rpx;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}

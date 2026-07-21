@@ -1,0 +1,51 @@
+<view class="page">
+  <!-- 顶部年月栏 -->
+  <view class="top-nav">
+    <picker mode="date" fields="month" value="{{pickerValue}}" bindchange="onPickerChange">
+      <view class="title">{{year}}年{{month}}月 ▼</view>
+    </picker>
+  </view>
+
+  <!-- 星期表头 -->
+  <view class="week-bar">
+    <text class="week-item">周一</text>
+    <text class="week-item">周二</text>
+    <text class="week-item">周三</text>
+    <text class="week-item">周四</text>
+    <text class="week-item">周五</text>
+    <text class="week-item">周六</text>
+    <text class="week-item">周日</text>
+  </view>
+
+  <!-- 日历区域：高度固定，不会被任务顶上去 -->
+  <view class="calendar-wrap">
+    <view class="calendar-grid">
+      <view 
+        class="day-cell {{item.status}} {{item.selected ? 'selected' : ''}}"
+        wx:for="{{calendar}}"
+        wx:key="date"
+        bindtap="selectDay"
+        data-date="{{item.date}}"
+      >
+        <text class="num">{{item.day}}</text>
+        <text class="percent" wx:if="{{item.percent>0}}">{{item.percent}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务区域：固定在底部，不影响日历 -->
+  <view class="task-area">
+    <view class="task-title">{{selectedDate || '请选择日期'}} 任务</view>
+    <scroll-view class="task-scroll" scroll-y>
+      <view class="task-item" wx:for="{{todayTasks}}" wx:key="id">
+        <text>{{item.title}}</text>
+        <text class="state {{item.completed==1?'done':''}}">
+          {{item.completed==1?'已完成':'未完成'}}
+        </text>
+      </view>
+      <view class="empty" wx:if="{{todayTasks.length===0}}">
+        {{selectedDate ? '当日无任务' : '请点击上方日期查看任务'}}
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,108 @@
+/* 整体 flex 布局，和记账App一致 */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #fff;
+}
+
+/* 顶部导航栏：和记账App一样，简洁居中 */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+.title {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+/* 星期表头：和记账App一样，背景浅灰，文字居中 */
+.week-bar {
+  display: flex;
+  padding: 10rpx 0;
+  background: #fafafa;
+}
+.week-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 🔴 日历区域：和记账App一样，背景纯白，紧凑无多余边距 */
+.calendar-wrap {
+  flex-shrink: 0;
+  height: 580rpx; /* 终极高度，保证5行完整显示，同时和记账App的日历高度一致 */
+  padding: 0 10rpx; /* 只留左右边距，去掉上下padding，和记账App一样紧凑 */
+  box-sizing: border-box;
+}
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+}
+
+/* 🔴 日期格子：和记账App一样，圆角、紧凑、无多余内边距 */
+.day-cell {
+  width: 14.285%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  margin: 4rpx 0;
+}
+.day-cell.empty {
+  background: transparent;
+}
+.day-cell.selected {
+  border: 2rpx solid #ff6b6b;
+}
+.num {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+.percent {
+  font-size: 20rpx;
+  margin-top: 4rpx;
+}
+
+/* 状态颜色：保持你之前的，但去掉多余阴影，和记账App一样清爽 */
+.pink { background: #f8c8d8; color: #333; }
+.red { background: #ff5e57; color: #fff; }
+.green { background: #20c997; color: #fff; }
+
+/* 🔴 任务区域：和记账App一样，无缝衔接日历，无突兀边框 */
+.task-area {
+  flex: 1;
+  background: #f5f7fa;
+  padding: 20rpx;
+  box-sizing: border-box;
+  margin-top: 50rpx;
+}
+.task-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+.task-scroll {
+  height: calc(100% - 50rpx);
+}
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+.state.done {
+  color: #20c997;
+}
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 40rpx 0;
+}
